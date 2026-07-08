@@ -1,0 +1,984 @@
+{
+  "colors": [
+    {
+      "id": "verona-gold",
+      "name": "Verona Gold",
+      "hex": "#C5A059",
+      "textColor": "#FFFFFF",
+      "category": "Metallic & Warm",
+      "description": "A rich, warm, shimmering gold finish inspired by the historic gilded plaster of Verona's palazzos."
+    },
+    {
+      "id": "milan-mist",
+      "name": "Milan Mist",
+      "hex": "#D3CDC3",
+      "textColor": "#1F2937",
+      "category": "Warm Neutral",
+      "description": "A sophisticated, warm gray with subtle beige undertones, reminiscent of early morning fog over Milan."
+    },
+    {
+      "id": "venetian-dusk",
+      "name": "Venetian Dusk",
+      "hex": "#3C4E5E",
+      "textColor": "#FFFFFF",
+      "category": "Deep & Mysterious",
+      "description": "A deep, dusky slate blue that captures the dramatic shadows and canal reflections of Venice at twilight."
+    },
+    {
+      "id": "carrara-white",
+      "name": "Carrara White",
+      "hex": "#F0EFEA",
+      "textColor": "#1F2937",
+      "category": "Classic Pure",
+      "description": "A crisp, luxurious off-white with clean marble undertones, bringing timeless Italian brightness to any space."
+    },
+    {
+      "id": "tuscan-amber",
+      "name": "Tuscan Amber",
+      "hex": "#B07D62",
+      "textColor": "#FFFFFF",
+      "category": "Earthy Premium",
+      "description": "A rich, textured terracotta amber reflecting the warmth of Tuscan sun-baked brick and clay work."
+    },
+    {
+      "id": "emerald-reserve",
+      "name": "Emerald Reserve",
+      "hex": "#2E4A3F",
+      "textColor": "#FFFFFF",
+      "category": "Rich Classic",
+      "description": "A deep, regal forest green that evokes natural opulence, prestige, and timeless luxury."
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq-1720330900000",
+      "name": "Alessandro Rossi",
+      "email": "alessandro.rossi@luxuryhomes.it",
+      "phone": "+39 02 8888 888",
+      "projectType": "residential",
+      "preferredColor": "Verona Gold",
+      "message": "We are remodeling our villa in Como and would like a private consultation.",
+      "status": "pending",
+      "timestamp": "2026-07-07T06:00:00.000Z"
+    },
+    {
+      "id": "inq-1783439267135",
+      "name": "Julius Caesar",
+      "email": "caesar@rome.org",
+      "phone": "+39 06 123456",
+      "projectType": "commercial",
+      "preferredColor": "Tuscan Amber",
+      "message": "Interested in Tuscan Amber for the Senate chambers.",
+      "status": "pending",
+      "timestamp": "2026-07-07T15:47:47.135Z"
+    }
+  ],
+  "dealers": [
+    {
+      "id": "dealer-1",
+      "name": "ណាហ្គា ប៉ោតប៉ែត",
+      "address": "ក្រុងប៉ោយប៉ែត ខេត្តបន្ទាយមានជ័យ",
+      "lat": "13.651373",
+      "lng": "102.565447",
+      "phone": "089 588 882 / 088 8 588 882"
+    },
+    {
+      "id": "dealer-2",
+      "name": "អុល ឡុងហេង",
+      "address": "ភូមិត្រពាំងព្រលិត ឃុំសន្តិភាព ស្រុកសំពៅលូន ខេត្តបាត់ដំបង",
+      "lat": "13.431198",
+      "lng": "102.378688",
+      "phone": "012 525 308 / 017 525 308 / 098 525 308 / 097 7 525 308"
+    },
+    {
+      "id": "dealer-3",
+      "name": "ហេង លី",
+      "address": "ភូមិថ្មី ឃុំម៉ាឡៃ​ ស្រុកម៉ាឡៃ ខេត្តបន្ទាយមានជ័យ",
+      "lat": "13.568044",
+      "lng": "102.37448",
+      "phone": "095 411 113 / 077 689 863 / 088 2 250 909 / 097 8 181 567"
+    },
+    {
+      "id": "dealer-4",
+      "name": "នួន ច័ន្ទរ៉ុង",
+      "address": "ភូមិបន្ទាយឆ្មារ ឃុំបន្ទាយឆ្មារ ស្រុកថ្មពួក ខេត្តបន្ទាយមានជ័យ",
+      "lat": "14.07613",
+      "lng": "103.10443",
+      "phone": "012 607 755 / 096 5 607 755 / 097 7 607 756"
+    },
+    {
+      "id": "dealer-5",
+      "name": "អុក លី ២",
+      "address": "ភូមិអូរតាគាំ២ ឃុំទួលតាឯក ក្រុងបាត់ដំបង ខេត្តបាត់ដំបង",
+      "lat": "13.089517",
+      "lng": "103.191565",
+      "phone": "061 222 219 / 092 522 229"
+    },
+    {
+      "id": "dealer-6",
+      "name": "វ៉ាន់ បូរី",
+      "address": "ភូមិនិមិត្ត ស្រុកអូរជ្រៅ ខេត្តបន្ទាយមានជ័យ",
+      "lat": "13.612474",
+      "lng": "102.756102",
+      "phone": "012 602 323 / 010 602 323 / 098 602 323 / 088 9999 650 / 097 8888 650"
+    },
+    {
+      "id": "dealer-7",
+      "name": "អៀម នេត្រ",
+      "address": "ភូមិច្រកី ឃុំជប់វារី ស្រុកព្រះនេត្រព្រះ ខេត្តបន្ទាយមានជ័យ",
+      "lat": "13.624696",
+      "lng": "103.183142",
+      "phone": "012 546 488 / 066 978 979 / 066 987 988 / 089 987 988"
+    },
+    {
+      "id": "dealer-8",
+      "name": "ចៅ ទីន",
+      "address": "ភូមិភាស ឃុំសារង្គ ស្រុកស្វាយចេក ខេត្តបន្ទាយមានជ័យ",
+      "lat": "13.749673",
+      "lng": "103.10904",
+      "phone": "077 703 203 / 097 2222 174"
+    },
+    {
+      "id": "dealer-9",
+      "name": "រត្ន័ ស្រីមុំ",
+      "address": "ភូមិសឿ ឃុំសឿ ស្រុកមង្គលបូរី ខេត្តបន្ទាយមានជ័យ",
+      "lat": "13.398703",
+      "lng": "102.930027",
+      "phone": "071 5303 536 / 088 9303 536 / 089 303 536 / 095 303 536"
+    },
+    {
+      "id": "dealer-10",
+      "name": "ដេប៉ូ បញ្ញា រិទ្ធី",
+      "address": "ភូមិចំការសំរោង២ សង្កាត់ចំការសំរោង ក្រុងបាត់ដំបង ខេត្តបាត់ដំបង",
+      "lat": "13.112219",
+      "lng": "103.194294",
+      "phone": "069 800 861 / 090 800 861 / 092 800 861 / 085 800 084 / 092 800 087"
+    },
+    {
+      "id": "dealer-11",
+      "name": "លីម សេង",
+      "address": "ផ្លូវជាតិលេខ ៥៧ ក្រុងប៉ៃលិន ខេត្តប៉ៃលិន",
+      "lat": "12.859996",
+      "lng": "102.598517",
+      "phone": "088 8682 682"
+    },
+    {
+      "id": "dealer-12",
+      "name": "ង៉ិល សុវណ្ណារ៉ា",
+      "address": "ផ្លូវលេខ៩ សង្កាត់រកាក្រៅ ក្រុងដូនកែវ ខេត្តតាកែវ",
+      "lat": "10.976436",
+      "lng": "104.777254",
+      "phone": "012 986 161 / 012 584 040 / 097 2228 881 / 097 2229 996"
+    },
+    {
+      "id": "dealer-13",
+      "name": "សាយ សុខ",
+      "address": "ភូមិកំពង់ត្រាចទី១ ឃុំកំពង់ត្រាចខាងកើត ស្រុកកំពង់ត្រាច ខេត្តកំពត",
+      "lat": "10.556187",
+      "lng": "104.472668",
+      "phone": "092 348 751 / 098 691 666 / 097 9437 168"
+    },
+    {
+      "id": "dealer-14",
+      "name": "នួន ណារ៉ង",
+      "address": "ផ្សារបឹងត្រកួន​ ស្រុកថ្មពួក ខេត្តបន្ទាយមានជ័យ",
+      "lat": "13.990371",
+      "lng": "102.86481",
+      "phone": "012 327 399 / 088 4449 776 / 088 4242 549"
+    },
+    {
+      "id": "dealer-15",
+      "name": "ដេប៉ូ ស្វាយលើ",
+      "address": "ខាងត្បូងវិទ្យាល័យស្វាយលើ ផ្លូវលេខ 64 ភូមិជប់ក្រោម ស្រុកស្វាយលើ ខេត្តសៀមរាប",
+      "lat": "13.538167803675131",
+      "lng": "104.24663940497082",
+      "phone": "088 4488 588 /​ 088​​ 8767 869 / 093 698 661"
+    },
+    {
+      "id": "dealer-16",
+      "name": "ដេប៉ូ ភាព រស្មី",
+      "address": "ភូមិស្រអែមត្បូង ឃុំកន្តួត ស្រុកជាំក្សាន្ត ខេត្តព្រះវិហារ",
+      "lat": "14.238693616189215",
+      "lng": "104.72453840846507",
+      "phone": "012 98 75 67 / 097 59 87 567 / 070 66 11 15"
+    },
+    {
+      "id": "dealer-17",
+      "name": "ដេប៉ូ អ៊ីលីតថាយ",
+      "address": "ភូមិត្រពាំងសេះ សង្កាត់គោកចក ខេត្តសៀមរាប",
+      "lat": "13.38134",
+      "lng": "103.854084",
+      "phone": "010 313 737 / 092 776 979"
+    },
+    {
+      "id": "dealer-18",
+      "name": "ដេប៉ូ​ គង់ ទី សាខាថ្មគោល",
+      "address": "ភូមិតាកយ ឃុំបន្សាយត្រែង ស្រុកថ្មគោល ខេត្តបាត់ដំបង",
+      "lat": "13.265705",
+      "lng": "103.031204",
+      "phone": "078 77 90 90 / 093 77 90 90 / 068 77 90 90"
+    },
+    {
+      "id": "dealer-19",
+      "name": "ដេប៉ូ ស៊ុយ ចន្ធី",
+      "address": "ភូមិវាល ឃុំសាលាក្រៅ ស្រុកសាលាក្រៅ ខេត្តប៉ៃលិន",
+      "lat": "12.947544",
+      "lng": "102.592236",
+      "phone": "012 550 150 / 088 65 50 150"
+    },
+    {
+      "id": "dealer-20",
+      "name": "ដេប៉ូ សុខ សោភ័ណ",
+      "address": "ឃុំល្វាសរ ស្រុកល្វាឯម ខេត្តកណ្ដាល",
+      "lat": "11.45367271",
+      "lng": "105.1932792",
+      "phone": "067 750 759 / 077 750 759 / 087 750 759"
+    },
+    {
+      "id": "dealer-21",
+      "name": "ដេប៉ូ លឿង ហេង",
+      "address": "ភូមិទំនាប់ ឃុំតាម៉ឺន ស្រុកថ្មគោល ខេត្តបាត់ដំបង",
+      "lat": "13.276907",
+      "lng": "103.090103",
+      "phone": "012​​ 24 24 91 / 068 24 24 91 / 070 24 24 91"
+    },
+    {
+      "id": "dealer-22",
+      "name": "ដេប៉ូ​ លី​ តុង",
+      "address": "ផ្លូវវត្តគរ ភូមិវត្តគរ សង្កាត់វត្តគរ ក្រុង ខេត្តបាត់ដំបង",
+      "lat": "13.075792",
+      "lng": "103.186037",
+      "phone": "092 522 229 / 061 522 229 / 071 95 22 229 / 087 44 01 26"
+    },
+    {
+      "id": "dealer-23",
+      "name": "ដេប៉ូ ប្រុស ហ៊ុយសៀម",
+      "address": "ភូមិអមលាំង ឃុំអមលាំង ស្រុកថ្ពង ខេត្តកំពង់ស្ពឺ",
+      "lat": "11.80558075",
+      "lng": "104.33493874",
+      "phone": "086 669 877 / 011 669 877"
+    },
+    {
+      "id": "dealer-24",
+      "name": "ដេប៉ូ ហុង ម៉េងគាង ( ហៅផ្ទះដំរីស)",
+      "address": "ភូមិស្រែណូយ ស្រុកវ៉ារិន ខេត្តសៀមរាប",
+      "lat": "13.804239",
+      "lng": "104.03151",
+      "phone": "088 3823 333 / 089 872 323 / 097 273 77 20 / 099 650 411"
+    },
+    {
+      "id": "dealer-25",
+      "name": "ដេប៉ូ សុផានិត",
+      "address": "ភូមិក្រាំងស្នួល ឃុំព្នាយ ស្រុកសំរោងទង ខេត្តកំពង់ស្ពឺ ( ផ្សារត្រពាំងគិន )",
+      "lat": "11.528255",
+      "lng": "104.502314",
+      "phone": "081 95 95 35 / 090 95 95 35"
+    },
+    {
+      "id": "dealer-26",
+      "name": "ដេប៉ូ បុល សុភាព",
+      "address": "ភូមិតាជេត ឃុំសំរោងយា ស្រុកពួក ខេត្តសៀមរាប",
+      "lat": "13.444463",
+      "lng": "103.724386",
+      "phone": "095 79 78 78 / 078 95 03 04 / 068 90 04 44"
+    },
+    {
+      "id": "dealer-27",
+      "name": "ដេប៉ូ ច័ន្ទ សុរិន្ទ",
+      "address": "ភូមិទី២​ សង្កាត់ខ្សាម ក្រុងកំពង់ឆ្នាំង ខេត្តកំពង់ឆ្នាំង​ (ជាប់របងវត្តខ្សាម)",
+      "lat": "12.257965",
+      "lng": "104.661228",
+      "phone": "092 900 207 / 099 900 207 / 097 79 00 702 / 010 333 225"
+    },
+    {
+      "id": "dealer-28",
+      "name": "រ៉េត តា",
+      "address": "ភូមិស្ពានថ្ម សង្កាត់ព្រៃញី ក្រុងពោធិ៍សាត់ ខេត្តពោធិ៍សាត់",
+      "lat": "12.531594",
+      "lng": "103.921797",
+      "phone": "012 329 334 / 016 834 334 / 088 728 3456"
+    },
+    {
+      "id": "dealer-29",
+      "name": "លី ហេង 105",
+      "address": "ភូមិត្នោតតាសាយ ឃុំព្រៃកក់ ស្រុកស្ទឹងត្រង់ ខេត្តកំពង់ចាម",
+      "lat": "12.246914",
+      "lng": "105.536324",
+      "phone": "012 736 003 / 060 736 003 / 088 7 736 003"
+    },
+    {
+      "id": "dealer-30",
+      "name": "វុធ សោភា",
+      "address": "ភូមិក្ដី ឃុំសឹង្ហ ស្រុកសំរោង ខេត្តតាកែវ (ខាងជើងផ្សារស្វាយព្រៃ)",
+      "lat": "11.074527954280656",
+      "lng": "104.7595607512252",
+      "phone": "097 203 9595 / 070 873 535"
+    },
+    {
+      "id": "dealer-31",
+      "name": "យ៉ាន់ ស៊ីម៉ិញ",
+      "address": "ភូមិព្រែកកែវ ឃុំកោះខែល ស្រុកស្អាង ខេត្តកណ្ដាល",
+      "lat": "11.271731",
+      "lng": "105.028136",
+      "phone": "017 497 897 / 081 404 477 / 067 942 121"
+    },
+    {
+      "id": "dealer-32",
+      "name": "សំ សុភា",
+      "address": "ផ្លូវ6A ភូមិបាក់ខែង សង្កាត់ព្រែកលាប ខណ្ឌជ្រោយចង្វារ (ជាប់ស្ពានទី4)",
+      "lat": "11.665304",
+      "lng": "104.913239",
+      "phone": "012 383 085 / 069 654 988 / 016 254 761"
+    },
+    {
+      "id": "dealer-33",
+      "name": "ធារ៉ា សៀវទីង II",
+      "address": "ផ្សាស្លាបលែង ផ្លូវ41 ស្រុកបសេដ្ឋ ខេត្តកំពង់ស្ពឺ",
+      "lat": "11.2137",
+      "lng": "104.584924",
+      "phone": "089 644 640 / 086 644 640 / 060 644 640 / 096 28 47 269"
+    },
+    {
+      "id": "dealer-34",
+      "name": "ដេប៉ូ​ គង់ ទី សាខាក្រុងបាត់ដំបង",
+      "address": "ផ្លូវ154 ក្រុងបាត់ដំបង ខេត្តបាត់ដំបង",
+      "lat": "13.082038",
+      "lng": "103.192592",
+      "phone": "078 77 90 90 / 093 77 90 90 / 068 77 90 90"
+    },
+    {
+      "id": "dealer-35",
+      "name": "ដេប៉ូ ហួន សុងហេង",
+      "address": "ភូមិបឹងកុក2 សង្កាត់បឹងកុក ក្រុងកំពង់ចាម ខេត្តកំពង់ចាម",
+      "lat": "12.000873",
+      "lng": "105.456431",
+      "phone": "012 224 787 / 068 533 777 / 088 595 9097 / 096 888 1766"
+    },
+    {
+      "id": "dealer-36",
+      "name": "ដេប៉ូ ស៊ូ ឃីម",
+      "address": "ជាប់គល់ស្ពានអូរត្រាវ ភូមិអូរត្រាវ ស្រុកព្រៃនប់ ខេត្តព្រះសីហនុ",
+      "lat": "10.666169",
+      "lng": "103.792895",
+      "phone": "088 9858 298 / 096 4939 180"
+    },
+    {
+      "id": "dealer-37",
+      "name": "ដេប៉ូ លី ម៉ាប់",
+      "address": "ភូមិបែកអន្លង់ ឃុំរក្សត្នោត ស្រុកស្ទឹងត្រង់ ខេត្តកំពង់ចាម",
+      "lat": "12.363654",
+      "lng": "105.58848",
+      "phone": "071 8444 888 / 076 8444 888 / 096 4040 888"
+    },
+    {
+      "id": "dealer-38",
+      "name": "ដេប៉ូ អេង ហ៊ាង",
+      "address": "ឃុំព្រែកតានង់ ស្រុកកោះសូទិន ខេត្តកំពង់ចាម",
+      "lat": "11.903194",
+      "lng": "105.279697",
+      "phone": "071 7323 347 / 012 732 334 / 012 451 541 / 068 451 541 / 081 451 541"
+    },
+    {
+      "id": "dealer-39",
+      "name": "ដេប៉ូ ថោង &#038; គុយជិន",
+      "address": "ភូមិថ្មស ឃុំថ្មស ស្រុកបូទុមសាគរ ខេត្តកោះកុង",
+      "lat": "10.897110878877482",
+      "lng": "103.40516634954007",
+      "phone": "016 779 996 / 060 779 996 / 031 88 56 868 / 015 903 168 / 077 903 168 / 088 9003 168"
+    },
+    {
+      "id": "dealer-40",
+      "name": "អេកូ ផេនធីង",
+      "address": "#223 ចំការដូង ផ្លូវព្រៃស ខណ្ឌដង្កោ រាជធានីភ្នំពេញ",
+      "lat": "11.507803",
+      "lng": "104.889286",
+      "phone": "016 823 789 / 071 700 5678 / 098 206 080 / 085 206 080"
+    },
+    {
+      "id": "dealer-41",
+      "name": "ដេប៉ូ សុគន្ធ ពិសី",
+      "address": "ភូមិហាន់ជ័យ ឃុំហាន់ជ័យ ស្រុកឆ្លូង ខេត្តក្រចេះ",
+      "lat": "12.256164",
+      "lng": "105.940444",
+      "phone": "088 65 15 381 / 097 44 43 475"
+    },
+    {
+      "id": "dealer-42",
+      "name": "ដេប៉ូ ជាង បួន ឆែប",
+      "address": "ភូមិឆែបលិច ឃុំឆែបមួយ ស្រុកឆែប ខេត្តព្រះវិហារ",
+      "lat": "13.766566",
+      "lng": "105.405073",
+      "phone": "071 72 99 933 / 031 3000 030"
+    },
+    {
+      "id": "dealer-43",
+      "name": "ដេប៉ូ ពៅ ម៉ាលី",
+      "address": "ភូមិស្រែប្រិយ៍ ឃុំអូរឫស្សី ស្រុកកំពង់ត្រឡាច ខេត្តកំពង់ឆ្នាំង",
+      "lat": "11.92636771254048",
+      "lng": "104.7427976727614",
+      "phone": "087 464 287 / 012 921 824 / 071 999 0098"
+    },
+    {
+      "id": "dealer-44",
+      "name": "ដេប៉ូ ផល ចន្ធី",
+      "address": "ភូមិរោទិ៍ ឃុំញរ ស្រុកកំពង់រោទិ៍ ខេត្តស្វាយរៀង",
+      "lat": "10.93",
+      "lng": "105.93688",
+      "phone": "088 66 20 294 / 088 37 06 944"
+    },
+    {
+      "id": "dealer-45",
+      "name": "ដេប៉ូ ឃាង ដា",
+      "address": "#348 ផ្លូវជាតិលេខ5 ភូមិស្ពានខ្ពស់ សង្កាត់គ.មលេខ6 ខណ្ឌឫស្សីកែវ រាជធានីភ្នំពេញ",
+      "lat": "11.622262454208025",
+      "lng": "104.91043042566969",
+      "phone": "017 64 23 65 / 081 79 23 24"
+    },
+    {
+      "id": "dealer-46",
+      "name": "ដេប៉ូ គង់ ទី",
+      "address": "ផ្លូវជាតិលេខ5 ក្រុងប៉ោយប៉ែត ខេត្តបន្ទាយមានជ័យ",
+      "lat": "13.640339005170718",
+      "lng": "102.58144434579442",
+      "phone": "010 799 799"
+    },
+    {
+      "id": "dealer-47",
+      "name": "ដេប៉ូ វ៉ាន កុសល",
+      "address": "ភូមិពោធិ៍រៀង ឃុំពោធិ៍រៀង ស្រុកពោធិ៍រៀង ខេត្តព្រៃវែង",
+      "lat": "11.563765977859154",
+      "lng": "105.25769069533408",
+      "phone": "071 30 444 43 / 088 44 73 777 / 085 22 35 45 / 096 52 41 414"
+    },
+    {
+      "id": "dealer-48",
+      "name": "ផ្សារសំណង់បាវិត",
+      "address": "ផ្លូវជិតលេខ1 សង្កាត់បាវិតកណ្ដាល ក្រុងបាវិត ខេត្តស្វាយរៀង",
+      "lat": "11.064670264885866",
+      "lng": "106.13835092215638",
+      "phone": "085 717 789 / 087 717 789 / 067 717 789"
+    },
+    {
+      "id": "dealer-49",
+      "name": "ដេប៉ូ រតនា",
+      "address": "ឃុំថ្មដា ស្រុកវាលវែង ខេត្តពោធិ៍សាត់",
+      "lat": "12.155331",
+      "lng": "102.730693",
+      "phone": "097 90 555 58 / 096 36 555 79 / 095 324 292 / 088 32 42 892"
+    },
+    {
+      "id": "dealer-50",
+      "name": "ដេប៉ូ ហុង អាន",
+      "address": "#17-18-19B ផ្លូវវេងស្រេង ភូមិត្រពាំងថ្លឹង សង្កាត់ចោមចៅ ខណ្ឌពោធិ៍សែនជ័យ រាជធានីភ្នំពេញ",
+      "lat": "11.529459675110374",
+      "lng": "104.84718060602351",
+      "phone": "069 740 741 / 089 740 741 / 071 7777 741"
+    },
+    {
+      "id": "dealer-51",
+      "name": "ដេប៉ូ និល ស្រីមុំ",
+      "address": "ភូមិស្រែខ្វាវ ឃុំជាងទង ស្រុកត្រាំកក់ ខេត្តតាកែវ",
+      "lat": "11.040763937123824",
+      "lng": "104.60330321262107",
+      "phone": "097 9709 744 / 086 492 627 / 012 264 627 / 031 9999 840 / 016 429 797"
+    },
+    {
+      "id": "dealer-52",
+      "name": "ដេប៉ូ វណ្ណដា",
+      "address": "ភូមិតំណាក់ទ្រព្យខាងត្បូង ឃុំក្រាំងស្នាយ ស្រុកឈូក ខេត្តកំពត",
+      "lat": "10.855820814520218",
+      "lng": "104.49127885901375",
+      "phone": "086 320 008 / 061 320 008 / 066 390 008"
+    },
+    {
+      "id": "dealer-53",
+      "name": "ដេប៉ូ ស៊ីម សុភត្រា",
+      "address": "ភូមិជីខលើ ស្រុកស្រែអំបិល ខេត្តកោះកុង",
+      "lat": "11.174627819816113",
+      "lng": "103.67534528154955",
+      "phone": "016 323 112 / 031 444 2334"
+    },
+    {
+      "id": "dealer-54",
+      "name": "ដេប៉ូ នីន.៩៩",
+      "address": "ភូមិបឹងចែង ឃុំស្នឹង ស្រុកបាណន់ ខេត្តបាត់ដំបង",
+      "lat": "12.954790410533507",
+      "lng": "103.04299635325697",
+      "phone": "015 52 52 98 / 089 20 20 10 / 088 411 66 11"
+    },
+    {
+      "id": "dealer-55",
+      "name": "ដេប៉ូចែកចាយថ្នាំពណ៌ LUXURY ឈូកវ៉ា២",
+      "address": "#A45 បុរីឈូកវ៉ា២ ផ្លូវរទេះភ្លើង ខណ្ឌពោធិ៍សែនជ័យ រាជធានីភ្នំពេញ",
+      "lat": "11.566845531574291",
+      "lng": "104.82195008553322",
+      "phone": "096 39000 45 / 095 9000 45 / 067 9000 45"
+    }
+  ],
+  "products": [
+    {
+      "id": "premium-shield-plus",
+      "name": "Luxury Premium Shield Plus",
+      "category": "Interior/Exterior Paint",
+      "color": "purple",
+      "tag": "EXTERIOR",
+      "spec": "Ultimate Protection Plus",
+      "badge": "15 Years",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/10/LUXURY-PREMIUM-SHIELD-PLUS.png",
+      "info": "Luxury Premium Shield Plus is a high-performance acrylic paint designed to protect exterior walls from harsh tropical weather conditions.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "15 Years",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2025/10/TDS-PREMIUM-SHIELD-PLUS.pdf"
+    },
+    {
+      "id": "premium-shield",
+      "name": "Luxury Premium Shield",
+      "category": "Interior/Exterior Paint",
+      "color": "orange",
+      "tag": "EXTERIOR",
+      "spec": "Superior Protection",
+      "badge": "10 Years",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-PREMIUM-SHIELD.png",
+      "info": "Luxury Premium Shield is a high-performance acrylic paint designed to protect exterior walls from harsh tropical weather conditions.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "10 Years",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-PREMIUM-SHIELD.pdf"
+    },
+    {
+      "id": "anti-shield",
+      "name": "Luxury Anti Shield",
+      "category": "Interior/Exterior Paint",
+      "color": "dark-blue",
+      "tag": "EXTERIOR",
+      "spec": "Protection Shield",
+      "badge": "Algae Guard",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/10/LUXURY-ANTI-SHIELD.png",
+      "info": "Luxury Anti Shield is a high-performance acrylic paint designed to protect exterior walls from harsh tropical weather conditions.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Algae Guard",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-ANTI-SHIELD.pdf"
+    },
+    {
+      "id": "superlux-semi-gloss",
+      "name": "Luxury Superlux Semi Gloss",
+      "category": "Interior/Exterior Paint",
+      "color": "gold",
+      "tag": "EXTERIOR",
+      "spec": "Weather Protection & Easy Clean",
+      "badge": "Semi-Gloss",
+      "image": "https://luxury-paint.com/wp-content/uploads/2026/02/LUXURY-SUPER-LUX-SEMIGLOSS.png",
+      "info": "Luxury Superlux Semi Gloss provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Semi-Gloss",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-SUPERLUX-SEMIGLOSS.pdf"
+    },
+    {
+      "id": "super-hishield-matt",
+      "name": "Luxury Super HiShield Matt",
+      "category": "Interior/Exterior Paint",
+      "color": "blue",
+      "tag": "EXTERIOR",
+      "spec": "Weather Protection & Ultra Cover",
+      "badge": "Matt",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-SUPER-HISHIELD-MATT.png",
+      "info": "Luxury Super HiShield Matt is a high-performance acrylic paint designed to protect exterior walls from harsh tropical weather conditions.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Matt",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-SUPER-HISHIELD-MATT.pdf"
+    },
+    {
+      "id": "pro-shield",
+      "name": "Luxury Pro Shield",
+      "category": "Interior/Exterior Paint",
+      "color": "green",
+      "tag": "EXTERIOR",
+      "spec": "Top Protection Acrylic",
+      "badge": "Standard",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-PRO-SHIELD.png",
+      "info": "Luxury Pro Shield is a high-performance acrylic paint designed to protect exterior walls from harsh tropical weather conditions.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Standard",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-PRO-SHIELD.pdf"
+    },
+    {
+      "id": "super-lux-matt",
+      "name": "Luxury Superlux Matt",
+      "category": "Interior/Exterior Paint",
+      "color": "indigo",
+      "tag": "EXTERIOR",
+      "spec": "Imperfection Hiding Matt",
+      "badge": "High Cover",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-SUPER-LUX-MATT.png",
+      "info": "Luxury Superlux Matt provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "High Cover",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-SUPERLUX-MATT.pdf"
+    },
+    {
+      "id": "top-silk-plus",
+      "name": "Luxury Top Silk Plus",
+      "category": "Interior Paint",
+      "color": "pink",
+      "tag": "INTERIOR",
+      "spec": "Refined Premium Finish",
+      "badge": "Silk Glow",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-TOP-SILK-PLUS.png",
+      "info": "Luxury Top Silk Plus provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Silk Glow",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-TOP-SILK-PLUS.pdf"
+    },
+    {
+      "id": "latex-easy-clean",
+      "name": "Luxury Latex Easy Clean",
+      "category": "Interior Paint",
+      "color": "teal",
+      "tag": "INTERIOR",
+      "spec": "Stain Resistant Formula",
+      "badge": "Washable",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-LATEX-EASY-CLEAN.png",
+      "info": "Luxury Latex Easy Clean provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Low Odor—Enhance indoor air quality.",
+        "Anti-Fungus and Bacterial—Prevent growth of fungus and bacteria.",
+        "Washable—Easy to clean to ensure your walls look beautiful."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Washable",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-LATEX-EASY-CLEAN.pdf"
+    },
+    {
+      "id": "sealer-a2030",
+      "name": "Luxury Sealer A2030",
+      "category": "Primer",
+      "color": "gray",
+      "tag": "UNDERCOAT",
+      "spec": "High Performance Wall Sealer",
+      "badge": "100% Acrylic",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-SEALER-A2030.png",
+      "info": "Luxury Sealer A2030 provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "100% Acrylic",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-SEALER-A2030.pdf"
+    },
+    {
+      "id": "sealer-a297",
+      "name": "Luxury Sealer A297",
+      "category": "Primer",
+      "color": "cyan",
+      "tag": "UNDERCOAT",
+      "spec": "Undercoat Wall Sealer",
+      "badge": "Primer",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-SEALER-A297.png",
+      "info": "Luxury Sealer A297 provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Primer",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2026/03/TDS-SEALER-A297.pdf"
+    },
+    {
+      "id": "metrol-high-gloss",
+      "name": "Luxury Metrol High Gloss",
+      "category": "Metal Paint",
+      "color": "red",
+      "tag": "METAL & WOOD",
+      "spec": "High Gloss Enamel Finish",
+      "badge": "Anti-Rust",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-METROL.png",
+      "info": "Luxury Metrol High Gloss provides an anti-rust high-gloss coating for metallic and wooden surfaces.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Anti-Rust",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/07/TDS-Luxury-Metrol.pdf"
+    },
+    {
+      "id": "metrol-black",
+      "name": "Luxury Metrol Black",
+      "category": "Metal Paint",
+      "color": "black",
+      "tag": "METAL & WOOD",
+      "spec": "Black Anti-Rust High Gloss Enamel",
+      "badge": "High Gloss",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-METROL-BLACK.png",
+      "info": "Luxury Metrol Black provides an anti-rust high-gloss coating for metallic and wooden surfaces.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "High Gloss",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/07/TDS-Luxury-Metrol-Black.pdf"
+    },
+    {
+      "id": "metrol-silver",
+      "name": "Luxury Metrol Silver",
+      "category": "Metal Paint",
+      "color": "gray",
+      "tag": "METAL & WOOD",
+      "spec": "Silver Anti-Rust High Gloss Enamel",
+      "badge": "High Gloss",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-METROL-SILVER.png",
+      "info": "Luxury Metrol Silver provides an anti-rust high-gloss coating for metallic and wooden surfaces.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "High Gloss",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/07/TDS-Luxury-Metrol-Silver.pdf"
+    },
+    {
+      "id": "metrol-gold",
+      "name": "Luxury Metrol Gold",
+      "category": "Metal Paint",
+      "color": "gold",
+      "tag": "METAL & WOOD",
+      "spec": "Gold Anti-Rust High Gloss Enamel",
+      "badge": "High Gloss",
+      "image": "https://luxury-paint.com/wp-content/uploads/2025/12/LUXURY-METROL-GOLD.png",
+      "info": "Luxury Metrol Gold provides an anti-rust high-gloss coating for metallic and wooden surfaces.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "High Gloss",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/07/TDS-Luxury-Metrol-Gold.pdf"
+    },
+    {
+      "id": "mastic",
+      "name": "Luxury Mastic",
+      "category": "Construction Chemicals",
+      "color": "orange",
+      "tag": "CHEMICAL",
+      "spec": "Mastic for Interior & Exterior",
+      "badge": "25Kg",
+      "image": "https://luxury-paint.com/wp-content/uploads/2021/03/LuxuryMastic.png",
+      "info": "Luxury Mastic is a premium compound plaster engineered for high-performance masonry construction.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "25Kg",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/03/LuxuryMastic.pdf"
+    },
+    {
+      "id": "skimcoat",
+      "name": "Luxury Skim Coat",
+      "category": "Construction Chemicals",
+      "color": "red",
+      "tag": "CHEMICAL",
+      "spec": "Skim Coat for Interior & Exterior",
+      "badge": "25Kg",
+      "image": "https://luxury-paint.com/wp-content/uploads/2022/10/LuxurySkimcoat.png",
+      "info": "Luxury Skim Coat is a premium compound plaster engineered for high-performance masonry construction.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "25Kg",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/03/LuxurySkimCoat.pdf"
+    },
+    {
+      "id": "elephants-mastic",
+      "name": "Luxury Elephants Mastic",
+      "category": "Construction Chemicals",
+      "color": "green",
+      "tag": "CHEMICAL",
+      "spec": "Mastic for Interior & Exterior",
+      "badge": "40Kg",
+      "image": "https://luxury-paint.com/wp-content/uploads/2021/03/ElephantsMastic.png",
+      "info": "Luxury Elephants Mastic is a premium compound plaster engineered for high-performance masonry construction.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "40Kg",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/03/ElephantsMastic.pdf"
+    },
+    {
+      "id": "elephants-star",
+      "name": "Luxury Elephants Star",
+      "category": "Construction Chemicals",
+      "color": "red",
+      "tag": "CHEMICAL",
+      "spec": "Skim Coat Premium",
+      "badge": "25Kg",
+      "image": "https://luxury-paint.com/wp-content/uploads/2022/10/ElephantStar.png",
+      "info": "Luxury Elephants Star provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "25Kg",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/03/ElephantsStar.pdf"
+    },
+    {
+      "id": "elephants-tile-adhesive",
+      "name": "Luxury Elephants Tile Adhesive",
+      "category": "Construction Chemicals",
+      "color": "blue",
+      "tag": "CHEMICAL",
+      "spec": "Quality Tile Adhesive",
+      "badge": "20Kg",
+      "image": "https://luxury-paint.com/wp-content/uploads/2026/03/LUXURY-TILE-ADHESIVE.png",
+      "info": "Luxury Elephants Tile Adhesive is a premium compound plaster engineered for high-performance masonry construction.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "20Kg",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/01/Luxury-Elephants-Tile-Adhesive.pdf"
+    },
+    {
+      "id": "elephants-tile-gold",
+      "name": "Luxury Elephants Tile Adhesive Premium Gold",
+      "category": "Construction Chemicals",
+      "color": "gold",
+      "tag": "CHEMICAL",
+      "spec": "Premium Tile Adhesive",
+      "badge": "20Kg",
+      "image": "https://luxury-paint.com/wp-content/uploads/2023/04/Elephants-Tile-Premium.png",
+      "info": "Luxury Elephants Tile Adhesive Premium Gold provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "20Kg",
+      "youtube": "https://www.youtube.com/embed/g8fH5fWleHQ",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2024/01/Luxury-Elephants-Tile-Adhesive-Premium-Gold.pdf"
+    },
+    {
+      "id": "elephants-flex-2k",
+      "name": "Luxury Elephants Flex 2K",
+      "category": "Construction Chemicals",
+      "color": "black",
+      "tag": "SEALER",
+      "spec": "Polymer Modified Waterproof Shield",
+      "badge": "Damp Proof",
+      "image": "https://luxury-paint.com/wp-content/uploads/2023/08/Elephants-Flex-2K-Mockup.png",
+      "info": "Luxury Elephants Flex 2K provides a luxury premium finish for interior and exterior walls.",
+      "features": [
+        "Formulated specifically to endure harsh environmental conditions.",
+        "Excellent color retention and peeling resistance.",
+        "Advanced binder technology providing long-lasting durability.",
+        "Mildew, algae, and weather resistant coating."
+      ],
+      "usage": "Cement plaster, concrete, wood, metal, rendered surfaces.",
+      "packaging": "Damp Proof",
+      "youtube": "https://www.youtube.com/embed/QRS0NLqCL3g?feature=oembed",
+      "pdf": "https://luxury-paint.com/wp-content/uploads/2023/10/LUXURY-ElephantsFlex2K-TDS.pdf"
+    }
+  ],
+  "settings": {
+    "activeTheme": "default"
+  }
+}
