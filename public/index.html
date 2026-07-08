@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Paint | The Art of Living in Color</title>
+  <!-- Google Fonts: Outfit (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Custom Luxury & Interaction CSS Upgrade (Museum-Quality Canvas) */
+    
+    /* 1. Custom Gold Ring Cursor Follower (Desktop Only) */
+    .custom-cursor {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--color-accent);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 99999;
+      transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+      display: none;
+      mix-blend-mode: difference;
+    }
+    
+    .custom-cursor-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--color-accent);
+      border-radius: 50%;
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 99999;
+      display: none;
+    }
+    
+    @media (min-width: 992px) {
+      body {
+        cursor: none;
+      }
+      .custom-cursor, .custom-cursor-dot {
+        display: block;
+      }
+      a, button, select, input, textarea, [role="button"], .color-swatch-btn {
+        cursor: none;
+      }
+    }
+
+    .custom-cursor.hovered {
+      width: 44px;
+      height: 44px;
+      background-color: rgba(197, 160, 89, 0.15);
+      border-color: #ffffff;
+    }
+
+    /* 2. Shimmering Gold Typography for Hero */
+    .shimmer-gold {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      font-style: italic;
+      background: linear-gradient(135deg, #e28743 0%, #C5A059 50%, #f1d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldGlow 6s ease-in-out infinite alternate;
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes goldGlow {
+      0% { filter: drop-shadow(0 0 2px rgba(197, 160, 89, 0.2)); }
+      100% { filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.45)); }
+    }
+
+    /* 3. Visualizer Daylight / Night Ambient Toggler */
+    .room-preview-frame {
+      position: relative;
+    }
+
+    .light-toggle-floating {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+      display: flex;
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 4px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .light-mode-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: var(--font-headings);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .light-mode-btn:hover {
+      color: #ffffff;
+    }
+
+    .light-mode-btn.active {
+      background: var(--color-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(197, 160, 89, 0.3);
+    }
+
+    /* Natural Sunlight & Ambient Spot effects on base room images */
+    .room-image-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .room-image-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(253, 186, 116, 0.08); /* slight warm morning glow by default */
+      pointer-events: none;
+      mix-blend-mode: soft-light;
+      z-index: 1;
+      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Ambient Night Lighting Spot Overlays */
+    .room-image-container.ambient-spot::after {
+      background: radial-gradient(circle at 75% 20%, rgba(253, 186, 116, 0.22) 0%, rgba(10, 15, 30, 0.5) 85%);
+      mix-blend-mode: multiply;
+    }
+
+    .room-image-container.ambient-spot .svg-wall {
+      filter: brightness(0.68) contrast(1.15) saturate(1.1) sepia(0.22) !important;
+    }
+
+    .room-image-container.ambient-spot .room-base-img {
+      filter: brightness(0.72) contrast(1.12) saturate(1.05) sepia(0.18);
+    }
+
+    /* 4. Curated Swatches Filter Tabs Toolbar */
+    .palette-filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+
+    .palette-tab-btn {
+      background: none;
+      border: 1px solid var(--color-gray-border);
+      color: var(--color-text-muted);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-family: var(--font-headings);
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .palette-tab-btn:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .palette-tab-btn.active {
+      background-color: var(--color-accent-light);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* Scroll animations */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .scroll-reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Redesigned Private Consultation Form glass state */
+    .consultation-box {
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(197, 160, 89, 0.15);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(197, 160, 89, 0.05);
+      border-radius: 20px;
+    }
+
+    .consultation-info {
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .consultation-info h2 {
+      font-family: var(--font-headings);
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 40%, #C5A059 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    /* Glowing sparkles particles on submission */
+    .success-sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: var(--color-accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 10002;
+      animation: particleExplode 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    @keyframes particleExplode {
+      0% { transform: scale(1) translate(0,0); opacity: 1; }
+      100% { transform: scale(0) translate(var(--x), var(--y)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation Bar -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Luxury Paint Logo" class="logo-img">
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active" id="navHome" data-color="red-pink">Home</a>
+        <a href="about.html" class="nav-link" id="navAbout" data-color="gold">About</a>
+        <a href="products.html" class="nav-link" id="navProducts" data-color="green">Products</a>
+        <a href="gallery.html" class="nav-link" id="navGallery" data-color="teal">Gallery</a>
+        <a href="index.html#dealers" class="nav-link" id="navDealers" data-color="blue">Our Dealer</a>
+      </nav>
+
+      <div class="header-right">
+        <!-- Language Switcher Dropdown -->
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langBtn">
+            <img src="https://flagcdn.com/w20/gb.png" alt="English" id="activeLangFlag">
+            <span id="activeLangText">EN</span> <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <a href="#" data-lang="en" class="lang-option active">
+              <img src="https://flagcdn.com/w20/gb.png" alt="English"> EN
+            </a>
+            <a href="#" data-lang="kh" class="lang-option">
+              <img src="https://flagcdn.com/w20/kh.png" alt="Khmer"> KH
+            </a>
+          </div>
+        </div>
+        
+        <div class="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Full-screen Hero Section -->
+  <section class="hero-section">
+    <div class="hero-bg-container">
+      <div class="hero-bg-overlay"></div>
+      <img src="assets/hero_background.jpg" alt="Luxury Architectural Interior" class="hero-bg-img">
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title fade-in-up" id="heroTitle" style="font-size: 4.8rem; font-weight: 300;">
+        The Art of Living in <span class="shimmer-gold">Color</span>
+      </h1>
+      <p class="hero-subtitle fade-in-up" id="heroSubtitle" style="font-size: 1.15rem; color: #e2e8f0; font-weight: 300; letter-spacing: 0.05em; max-width: 600px; margin: 15px auto 35px auto;">Bespoke architectural coatings engineered for exceptional spaces.</p>
+      <div class="hero-actions fade-in-up">
+        <a href="#visualizer" class="btn btn-primary" id="btnHeroPrimary">Design Your Space</a>
+        <a href="products.html" class="btn btn-secondary" id="btnHeroSecondary">Explore Finishes</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span class="scroll-text" id="scrollText">Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 2. Brand Philosophy Section -->
+  <section id="philosophy" class="philosophy-section section-padding scroll-reveal">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" id="philTag">Philosophy</span>
+        <h2 class="section-title" id="philTitle">Crafted for the Discerning Eye</h2>
+        <div class="title-divider"></div>
+      </div>
+      <div class="philosophy-grid">
+        <div class="philosophy-text">
+          <p class="lead-text" id="philLead">
+            At Luxury, we believe paint is not merely a cover, but a statement of art. Every shade is meticulously curated by artisans using premium minerals and pigments.
+          </p>
+          <p class="body-text" id="philBody">
+            Our architectural coatings are engineered to interact dynamically with light throughout the day, creating rich depths, tactile finishes, and subtle reflections that breathe life into rooms. We combine centuries-old craftsmanship with modern ecological sustainability.
+          </p>
+          <div class="philosophy-bullets">
+            <div class="bullet-item">
+              <div class="bullet-icon"><i class="fa-solid fa-seedling"></i></div>
+              <div class="bullet-content">
+                <h3 id="bullet1Title">Zero VOC & Eco-Conscious</h3>
+                <p id="bullet1Desc">Pure mineral formulations with zero emissions, safe for your home and the environment.</p>
+              </div>
+            </div>
+            <div class="bullet-item">
+              <div class="bullet-icon"><i class="fa-solid fa-gem"></i></div>
+              <div class="bullet-content">
+                <h3 id="bullet2Title">Refractive Pigment Depth</h3>
+                <p id="bullet2Desc">Double-grade natural minerals that bounce light to create deep shadows and luminous highlights.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="philosophy-image-container">
+          <div class="image-glass-frame">
+            <img src="assets/paint_texture.jpg" alt="Artisan Paint Blending" class="philosophy-img">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- 4b. Digital Color Book Carousel Section (Frosted Glass Slider) -->
+  <section id="color-cards" class="color-cards-section section-padding scroll-reveal">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" id="colorBookTag">Color Fandeck</span>
+        <h2 class="section-title" id="colorBookTitle">Digital Color Books</h2>
+        <p class="section-subtitle" id="colorBookSubtitle">Swipe or click to browse our complete collection of architectural color catalogs.</p>
+        <div class="title-divider"></div>
+      </div>
+      
+      <!-- Premium Glassmorphic Carousel Panel -->
+      <div class="color-book-carousel-wrapper">
+        <button class="carousel-nav-btn prev-btn" id="btnBookPrev" aria-label="Previous Page">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        
+        <div class="color-book-viewport">
+          <div class="color-book-slides" id="colorBookSlides">
+            <!-- 29 slides will be rendered dynamically in script.js -->
+          </div>
+        </div>
+        
+        <button class="carousel-nav-btn next-btn" id="btnBookNext" aria-label="Next Page">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      
+      <!-- Slide Counter indicator -->
+      <div class="carousel-counter-indicator" id="bookSlideCounter">Page 1 of 29</div>
+    </div>
+  </section>
+
+  <!-- 5. Dealers & GPS Map Directory Section -->
+  <section id="dealers" class="dealers-section section-padding bg-gray scroll-reveal">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" id="dealerTag">Boutique Directory</span>
+        <h2 class="section-title" id="dealerTitle">Our Dealer Network</h2>
+        <p class="section-subtitle" id="dealerSubtitle">Find the nearest exclusive distributor showroom in Phnom Penh.</p>
+        <div class="title-divider"></div>
+      </div>
+      <div class="dealers-container">
+        <div class="dealers-list-panel" id="dealersListPanel">
+          <div class="swatch-loading">
+            <i class="fa-solid fa-spinner fa-spin"></i> Loading dealer database...
+          </div>
+        </div>
+        <div class="dealers-map-panel" style="border: 3px solid #C5A059; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 45px rgba(197, 160, 89, 0.2); background: #ffffff; padding: 6px;">
+          <div id="map" style="border-radius: 14px; overflow: hidden; height: 100%; width: 100%;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Animated Counters Section (Parallax Background) -->
+  <section class="counters-section">
+    <div class="counters-bg-overlay"></div>
+    <div class="container">
+      <div class="counters-grid">
+        <div class="counter-item">
+          <div class="counter-icon"><i class="fa-solid fa-brush"></i></div>
+          <div class="counter-number" data-target="120">0</div>
+          <div class="counter-label" id="counter1Label">Curated Swatches</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-icon"><i class="fa-solid fa-house-chimney-window"></i></div>
+          <div class="counter-number" data-target="10">0</div>
+          <div class="counter-label" id="counter2Label">Thousand Homes Painted</div>
+        </div>
+        <div class="counter-item">
+          <div class="counter-icon"><i class="fa-solid fa-award"></i></div>
+          <div class="counter-number" data-target="15">0</div>
+          <div class="counter-label" id="counter3Label">Years of Mastery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Consultation Inquiry Form -->
+  <section id="consultation" class="consultation-section section-padding scroll-reveal">
+    <div class="container">
+      <div class="consultation-box">
+        <div class="consultation-info">
+          <span class="section-tag light" id="formTag">Bespoke Service</span>
+          <h2 id="formTitle">Request a Private Consultation</h2>
+          <p id="formSubtitle">Whether creating a private residence or architectural landmark, our design curators will assist you in formulating custom colors and finishes.</p>
+          <ul class="info-list">
+            <li><i class="fa-solid fa-phone"></i> +855 23 888 111</li>
+            <li><i class="fa-solid fa-envelope"></i> curator@luxury-paint.com</li>
+            <li><i class="fa-solid fa-location-dot"></i> No. 42, St. 302, BKK1, Phnom Penh</li>
+          </ul>
+        </div>
+        <div class="consultation-form-wrapper">
+          <form id="inquiryForm" class="luxury-form">
+            <div class="form-row">
+              <div class="form-group floating-group">
+                <input type="text" id="inqName" required placeholder=" ">
+                <label for="inqName" id="labelInqName">Your Name</label>
+              </div>
+              <div class="form-group floating-group">
+                <input type="email" id="inqEmail" required placeholder=" ">
+                <label for="inqEmail" id="labelInqEmail">Email Address</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group floating-group">
+                <input type="tel" id="inqPhone" placeholder=" ">
+                <label for="inqPhone" id="labelInqPhone">Phone Number (Optional)</label>
+              </div>
+              <div class="form-group select-group">
+                <select id="inqProjectType" required>
+                  <option value="residential">Residential Villa</option>
+                  <option value="commercial">Commercial / Retail</option>
+                  <option value="heritage">Heritage / Restoration</option>
+                </select>
+                <label for="inqProjectType" id="labelInqProjectType">Project Type</label>
+              </div>
+            </div>
+            <div class="form-group floating-group">
+              <input type="text" id="inqColor" readonly placeholder=" ">
+              <label for="inqColor" id="labelInqColor">Selected Palette Color</label>
+              <span class="input-helper" id="helperInqColor">Select a color in the Visualizer section above to prefill</span>
+            </div>
+            <div class="form-group floating-group">
+              <textarea id="inqMessage" rows="4" required placeholder=" "></textarea>
+              <label for="inqMessage" id="labelInqMessage">Project Description & Requirements</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="btnSubmitForm">
+              <span class="btn-text" id="btnSubmitText">Submit Request</span>
+              <span class="btn-spinner"><i class="fa-solid fa-spinner fa-spin"></i></span>
+            </button>
+            <div class="form-status-message" id="formStatusMessage"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container text-center">
+      <p class="footer-logo">Luxury Paint</p>
+      <p class="footer-copy" id="footerCopy">&copy; 2026 Luxury Paint. All rights reserved. Architectural Coatings of Distinction.</p>
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+  
+  <!-- Custom Advanced Interactive Polish Engine -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+
+      // 2. Day & Night Spotlight Ambient Visualizer Toggle
+      const roomContainer = document.getElementById('roomImageContainer');
+      const btnDay = document.getElementById('btnLightDay');
+      const btnNight = document.getElementById('btnLightNight');
+
+      if (btnDay && btnNight && roomContainer) {
+        btnDay.addEventListener('click', () => {
+          btnDay.classList.add('active');
+          btnNight.classList.remove('active');
+          roomContainer.classList.remove('ambient-spot');
+        });
+
+        btnNight.addEventListener('click', () => {
+          btnNight.classList.add('active');
+          btnDay.classList.remove('active');
+          roomContainer.classList.add('ambient-spot');
+        });
+      }
+
+      // Localize Daylight Toggle buttons based on current language
+      function localizeToggle() {
+        const lang = localStorage.getItem('luxuryLang') || 'en';
+        const lblDaylight = document.getElementById('lblDaylight');
+        const lblNightlight = document.getElementById('lblNightlight');
+        
+        if (lblDaylight && lblNightlight) {
+          lblDaylight.textContent = lang === 'kh' ? 'ពន្លឺថ្ងៃធម្មជាតិ' : 'Natural Daylight';
+          lblNightlight.textContent = lang === 'kh' ? 'ពន្លឺអំពូលកក់ក្តៅ' : 'Ambient Spotlight';
+        }
+
+        // Swatches Filter Tab buttons
+        const tabAll = document.getElementById('tabAll');
+        const tabWarm = document.getElementById('tabWarm');
+        const tabCold = document.getElementById('tabCold');
+        const tabBold = document.getElementById('tabBold');
+
+        if (tabAll && tabWarm && tabCold && tabBold) {
+          tabAll.textContent = lang === 'kh' ? 'ពណ៌ទាំងអស់' : 'All Swatches';
+          tabWarm.textContent = lang === 'kh' ? 'ពណ៌មាស និងដីកក់ក្តៅ' : 'Golds & Warm Earth';
+          tabCold.textContent = lang === 'kh' ? 'ពណ៌ត្រជាក់ប្រណីត' : 'Sleek Cools';
+          tabBold.textContent = lang === 'kh' ? 'ពណ៌ប្លែកលំដាប់ក្សត្រ' : 'Majestic Royals';
+        }
+      }
+      localizeToggle();
+      
+      // Listen for global navbar language changes
+      document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          setTimeout(localizeToggle, 60);
+        });
+      });
+
+      // 3. Category Filtration for Color Swatches in Visualizer Grid
+      const tabBtns = document.querySelectorAll('.palette-tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          const group = btn.getAttribute('data-group');
+          filterSwatchesGrid(group);
+        });
+      });
+
+      function filterSwatchesGrid(group) {
+        const swatches = document.querySelectorAll('.color-swatch-btn');
+        swatches.forEach(swatch => {
+          const cat = swatch.getAttribute('data-category') || '';
+          
+          let matches = false;
+          if (group === 'all') {
+            matches = true;
+          } else if (group === 'Warm') {
+            matches = cat.includes('Gold') || cat.includes('Warm') || cat.includes('Amber') || cat.includes('White');
+          } else if (group === 'Cold') {
+            matches = cat.includes('Cool') || cat.includes('Mist') || cat.includes('Dusk') || cat.includes('Slate');
+          } else if (group === 'Bold') {
+            matches = cat.includes('Royal') || cat.includes('Green') || cat.includes('Emerald') || cat.includes('Venetian');
+          }
+
+          if (matches) {
+            swatch.style.display = 'flex';
+            swatch.style.transform = 'scale(1)';
+          } else {
+            swatch.style.display = 'none';
+          }
+        });
+      }
+
+      // Set fallback trigger to run swatches filtering once API fetch completes
+      let checkSwatchesExist = setInterval(() => {
+        const swatches = document.querySelectorAll('.color-swatch-btn');
+        if (swatches.length > 0) {
+          clearInterval(checkSwatchesExist);
+          // Set initial metadata category attributes since API lists category
+          swatches.forEach(swatch => {
+            // Find its name or text
+            const nameEl = swatch.querySelector('.swatch-name');
+            const name = nameEl ? nameEl.textContent : '';
+            if (name.includes('Gold') || name.includes('Amber') || name.includes('White') || name.includes('Terracotta')) {
+              swatch.setAttribute('data-category', 'Warm');
+            } else if (name.includes('Mist') || name.includes('Dusk') || name.includes('Silver') || name.includes('Slate')) {
+              swatch.setAttribute('data-category', 'Cold');
+            } else {
+              swatch.setAttribute('data-category', 'Bold');
+            }
+          });
+        }
+      }, 200);
+
+      // 4. Section Scroll-Reveal Engine
+      const revealSections = document.querySelectorAll('.scroll-reveal');
+      function checkReveal() {
+        const triggerBottom = window.innerHeight * 0.85;
+        revealSections.forEach(section => {
+          const sectionTop = section.getBoundingClientRect().top;
+          if (sectionTop < triggerBottom) {
+            section.classList.add('active');
+          }
+        });
+      }
+      window.addEventListener('scroll', checkReveal);
+      checkReveal(); // fire once on load
+
+      // 5. Celebration Gold Particle Exploder on Private Consultation submit
+      const inqForm = document.getElementById('inquiryForm');
+      if (inqForm) {
+        inqForm.addEventListener('submit', (e) => {
+          // Delay briefly to allow form API submission
+          setTimeout(() => {
+            const statusEl = document.getElementById('formStatusMessage');
+            // If submission starts showing success
+            if (statusEl && (statusEl.classList.contains('success') || statusEl.textContent.includes('successfully') || statusEl.textContent.includes('ជោគជ័យ'))) {
+              explodeSparkles(e.clientX || window.innerWidth/2, e.clientY || window.innerHeight/2);
+            }
+          }, 800);
+        });
+      }
+
+      function explodeSparkles(clickX, clickY) {
+        for (let i = 0; i < 40; i++) {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'success-sparkle';
+          sparkle.style.left = clickX + 'px';
+          sparkle.style.top = clickY + 'px';
+          
+          // Random scatter offsets
+          const angle = Math.random() * Math.PI * 2;
+          const distance = 50 + Math.random() * 150;
+          const scatterX = Math.cos(angle) * distance + 'px';
+          const scatterY = Math.sin(angle) * distance + 'px';
+          
+          sparkle.style.setProperty('--x', scatterX);
+          sparkle.style.setProperty('--y', scatterY);
+          
+          // Gold shades
+          const colors = ['#C5A059', '#e28743', '#f1d399', '#ffffff'];
+          sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+          
+          document.body.appendChild(sparkle);
+          
+          // Cleanup particles
+          setTimeout(() => sparkle.remove(), 1200);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

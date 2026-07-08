@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Paint | Our Products Catalog</title>
+  <!-- Google Fonts: Outfit (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Specific styles for the products hero header */
+    .products-page-header {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      padding: 80px 0 50px 0;
+      text-align: center;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 70px; /* offset for fixed header */
+    }
+    
+    .products-page-header h1 {
+      font-family: var(--font-headings);
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      background: linear-gradient(to right, #ffffff 30%, #e28743 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .products-page-header p {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation Bar -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Luxury Paint Logo" class="logo-img">
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link" id="navHome" data-color="red-pink">Home</a>
+        <a href="about.html" class="nav-link" id="navAbout" data-color="gold">About</a>
+        <a href="products.html" class="nav-link active" id="navProducts" data-color="green">Products</a>
+        <a href="gallery.html" class="nav-link" id="navGallery" data-color="teal">Gallery</a>
+        <a href="index.html#dealers" class="nav-link" id="navDealers" data-color="blue">Our Dealer</a>
+      </nav>
+
+      <div class="header-right">
+        <!-- Language Switcher Dropdown -->
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langBtn">
+            <img src="https://flagcdn.com/w20/gb.png" alt="English" id="activeLangFlag">
+            <span id="activeLangText">EN</span> <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <a href="#" data-lang="en" class="lang-option active">
+              <img src="https://flagcdn.com/w20/gb.png" alt="English"> EN
+            </a>
+            <a href="#" data-lang="kh" class="lang-option">
+              <img src="https://flagcdn.com/w20/kh.png" alt="Khmer"> KH
+            </a>
+          </div>
+        </div>
+        
+        <div class="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Introduction Banner -->
+  <section class="products-page-header">
+    <div class="container">
+      <h1 id="prodTitle">Product Showcase</h1>
+      <p id="prodSubtitle">Browse our luxury range of premium architectural coatings and specialty paints.</p>
+    </div>
+  </section>
+
+  <!-- Product Category Showcase Section -->
+  <section class="products-catalog-section section-padding bg-gray">
+    <div class="container">
+      <div class="products-catalog-layout">
+        <!-- Left Sidebar Categories -->
+        <aside class="catalog-sidebar">
+          <div class="category-header-box" id="categoryHeaderBox">
+            Category
+          </div>
+          <div class="category-list" id="categoryList">
+            <button class="cat-btn active" data-category="Interior/Exterior Paint">
+              <span class="cat-btn-text" id="catBtn1">Interior/Exterior Paint</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button class="cat-btn" data-category="Interior Paint">
+              <span class="cat-btn-text" id="catBtn2">Interior Paint</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button class="cat-btn" data-category="Technical Use">
+              <span class="cat-btn-text" id="catBtn3">Technical Use</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button class="cat-btn" data-category="Metal Paint">
+              <span class="cat-btn-text" id="catBtn4">Metal Paint</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button class="cat-btn" data-category="Primer">
+              <span class="cat-btn-text" id="catBtn5">Primer</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button class="cat-btn" data-category="Construction Chemicals">
+              <span class="cat-btn-text" id="catBtn6">Construction Chemicals</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </aside>
+        
+        <!-- Right Product Cards Grid -->
+        <div class="catalog-display">
+          <div class="catalog-grid" id="catalogGrid">
+            <!-- Loaded dynamically in script.js (100x generated variations) -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container text-center">
+      <p class="footer-logo">Luxury Paint</p>
+      <p class="footer-copy" id="footerCopy">&copy; 2026 Luxury Paint. All rights reserved. Architectural Coatings of Distinction.</p>
+    </div>
+  </footer>
+
+  <!-- Premium Product Detail Modal (Luxury Dark Theme & Golden Accents) -->
+  <div class="product-modal-backdrop" id="productModal">
+    <div class="product-modal-container premium-modal">
+      <button class="product-modal-close" id="productModalClose">&times;</button>
+      
+      <div class="product-modal-body">
+        <!-- Left Side: Image Spotlight Panel -->
+        <div class="product-modal-left">
+          <div class="modal-image-wrapper premium-image-frame">
+            <div class="premium-image-spotlight"></div>
+            <img src="" alt="" id="modalProductImage" class="modal-product-img">
+          </div>
+        </div>
+        
+        <!-- Right Side: Luxury Info Panel -->
+        <div class="product-modal-right premium-info-panel">
+          <div class="modal-category-tag" id="modalProductCatTag">Premium Architectural Finish</div>
+          <h2 id="modalProductTitle" class="premium-modal-title">Product Title</h2>
+          <div class="premium-gold-divider"></div>
+          
+          <div class="premium-info-section">
+            <span class="section-label" id="lblInfo">Information</span>
+            <p id="modalProductInfo" class="premium-info-text"></p>
+          </div>
+          
+          <div class="premium-info-section">
+            <span class="section-label" id="lblFeatures">Features & Benefits</span>
+            <ul id="modalProductFeatures" class="premium-features-list">
+              <!-- Rendered dynamically with checkmark icons -->
+            </ul>
+          </div>
+          
+          <div class="premium-info-grid">
+            <div class="premium-info-cell">
+              <span class="cell-label" id="lblUsage">Recommended Usage</span>
+              <p id="modalProductUsage" class="cell-value"></p>
+            </div>
+            
+            <div class="premium-info-cell">
+              <span class="cell-label" id="lblPackaging">Available Packaging</span>
+              <div class="capsule-container">
+                <span id="modalProductPackaging" class="premium-capsule-badge"></span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="premium-modal-actions">
+            <a href="" target="_blank" id="modalProductDownload" class="btn-premium-download">
+              <i class="fa-solid fa-file-pdf"></i> Download Technical Data Sheet (TDS)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

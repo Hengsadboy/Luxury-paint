@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Luxury Paint</title>
+  <!-- Google Fonts: Outfit (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Custom Styling for About Content Elements */
+    .about-card-body {
+      padding: 30px;
+    }
+    .about-card-body h2 {
+      font-family: var(--font-headings);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin-top: 0;
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+    .about-card-body h2::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: #C5A059;
+      border-radius: 2px;
+    }
+    .about-card-body p {
+      font-size: 1.05rem;
+      color: var(--color-text-body);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .about-sub-section {
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .about-sub-section h3 {
+      font-family: var(--font-headings);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .about-mission-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .about-mission-list li {
+      font-size: 1.02rem;
+      color: var(--color-text-body);
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .about-mission-list li i {
+      color: #C5A059;
+      font-size: 1.1rem;
+      margin-top: 4px;
+    }
+    
+    /* Active golden neon highlight for About tab in Header */
+    .nav-link#navAbout {
+      color: #C5A059 !important;
+      border-color: #C5A059 !important;
+      box-shadow: 0 0 10px rgba(197, 160, 89, 0.25), inset 0 0 8px rgba(197, 160, 89, 0.15);
+      text-shadow: 0 0 6px rgba(197, 160, 89, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Navigation Bar -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Luxury Paint Logo" class="logo-img">
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link" id="navHome" data-color="red-pink">Home</a>
+        <a href="about.html" class="nav-link active" id="navAbout" data-color="gold">About</a>
+        <a href="products.html" class="nav-link" id="navProducts" data-color="green">Products</a>
+        <a href="gallery.html" class="nav-link" id="navGallery" data-color="teal">Gallery</a>
+        <a href="index.html#dealers" class="nav-link" id="navDealers" data-color="blue">Our Dealer</a>
+      </nav>
+
+      <div class="header-right">
+        <!-- Language Switcher Dropdown -->
+        <div class="lang-switcher">
+          <button class="lang-btn" id="langBtn">
+            <img src="https://flagcdn.com/w20/gb.png" alt="English" id="activeLangFlag">
+            <span id="activeLangText">EN</span> <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <a href="#" data-lang="en" class="lang-option active">
+              <img src="https://flagcdn.com/w20/gb.png" alt="English"> EN
+            </a>
+            <a href="#" data-lang="kh" class="lang-option">
+              <img src="https://flagcdn.com/w20/kh.png" alt="Khmer"> KH
+            </a>
+          </div>
+        </div>
+        
+        <div class="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Introduction Banner -->
+  <section class="products-page-header">
+    <div class="container">
+      <h1 id="aboutPageTitle">About Luxury Paint</h1>
+      <p id="aboutPageSubtitle">Our history, mission, and dedication to architectural coatings of distinction.</p>
+    </div>
+  </section>
+
+  <!-- About Section Content Showcase -->
+  <section class="products-catalog-section section-padding bg-gray">
+    <div class="container">
+      <div class="products-catalog-layout">
+        <!-- Left Sidebar Categories -->
+        <aside class="catalog-sidebar">
+          <div class="category-header-box" id="aboutSidebarHeader">
+            About Menu
+          </div>
+          <div class="category-list" id="aboutSidebarList">
+            <button class="cat-btn active" id="aboutTabCompanyBtn" data-tab="company">
+              <span class="cat-btn-text" id="tabTitleCompany">Company Profile</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <button class="cat-btn" id="aboutTabVisionBtn" data-tab="vision">
+              <span class="cat-btn-text" id="tabTitleVision">Vision & Mission</span>
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </aside>
+        
+        <!-- Right Details Display Panel -->
+        <div class="catalog-display">
+          <div class="glass-panel" id="aboutContentPanel">
+            
+            <!-- Company Profile Section -->
+            <div class="about-card-body" id="aboutSecCompany">
+              <h2 id="secTitleCompany">Company Profile</h2>
+              <p id="profileP0">Luxury Paint was founded in 2009 by Mr. AN KIMKONG. Having been in the industry for many years, he saw opportunities to improve product quality and price to help customers save time and money. For this reason, Luxury Paint was established and able to present itself in the paint market. Along with such a fast-growing market, Luxury Paint has been expanding its products and services into other countries as well.</p>
+              <p id="profileP1">Established primarily as a house paint importer, our color paint has grown to be one of the largest privately-owned paint companies in Cambodia and offers a full range of decorative, industrials, condominium, government projects, available in the network of stores throughout Cambodia.</p>
+              <p id="profileP2">Luxury Paint is a privately owned company that has been importing good quality paint and paint services in the region. We clearly understand customers’ needs and our research and development (R&D) team has been putting in efforts and time to produce quality paint with standard safety guides, while at the same time minimizing environmental damage. Customers will continue to enjoy competitive prices because we will continue to invest our budget R&D project to minimize production costs as much as possible.</p>
+              <p id="profileP3">Before distributing products to our main partners or distributors, all products must be carefully inspected under an international standard quality control procedure. All products are internationally recognized in both quality and beauty. For these reasons, Luxury Paint has always been recognized and praised by our customers, especially by large companies.</p>
+              <p id="profileP4">With technology advancement, aligning to provide innovative and high-demanding products to general customers, Luxury Paint has released an automatic color mixing machine, run by a computer, which has the capacity to produce more than 100,000 colors. Making the distribution process even more convenient, we will provide our main partners and distributors such as machines across provinces with the purpose to help our customers save time and budget as well.</p>
+            </div>
+            
+            <!-- Vision & Mission Section -->
+            <div class="about-card-body" id="aboutSecVision" style="display: none;">
+              <h2 id="secTitleVision">Vision & Mission</h2>
+              
+              <div class="about-sub-section">
+                <h3 id="subTitleVision">Our Vision</h3>
+                <p id="visionDesc">Luxury paint’s vision is to become a leading paint importer in the region, by producing and delivering an extensive portfolio of high-quality interior and exterior paint products, which are safe and environmentally friendly, and more importantly at an affordable price.</p>
+              </div>
+              
+              <div class="about-sub-section">
+                <h3 id="subTitleMission">Our Mission</h3>
+                <ul class="about-mission-list">
+                  <li><i class="fa-solid fa-circle-check"></i> <span id="missionL0">Set aside an annual budget for research and development</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i> <span id="missionL1">Reduce unnecessary harmful chemical substances contained in our products</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i> <span id="missionL2">Invest in new technologies to maintain high-quality products</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i> <span id="missionL3">Offer our distributors the solutions to tackle retail problems</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i> <span id="missionL4">Regularly conduct market research to meet customers ‘demand</span></li>
+                  <li><i class="fa-solid fa-circle-check"></i> <span id="missionL5">Regularly promote and advertise the benefits of our paint products</span></li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container text-center">
+      <p class="footer-logo">Luxury Paint</p>
+      <p class="footer-copy" id="footerCopy">&copy; 2026 Luxury Paint. All rights reserved. Architectural Coatings of Distinction.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

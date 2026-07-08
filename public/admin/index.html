@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurelia Paints | Management Suite</title>
+  <!-- Google Fonts: Outfit (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Ambient Glow Blobs -->
+  <div class="glow-bg-container">
+    <div class="glow-blob glow-gold"></div>
+    <div class="glow-blob glow-bronze"></div>
+  </div>
+
+  <!-- 1. Premium Login View -->
+  <div id="adminLogin" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-shield"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="logo" style="display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+          <img src="../assets/logo.png" alt="Luxury Paint Logo" class="logo-img" style="height: 52px; width: auto;">
+        </div>
+        <h2 class="login-title">Management Suite</h2>
+        <p class="login-subtitle">Enter credentials to authenticate secure session.</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="form-group floating-group">
+          <input type="email" id="loginEmail" required placeholder=" " value="Chhayheng@luxury-paint.com">
+          <label for="loginEmail">Email Address</label>
+        </div>
+        <div class="form-group floating-group">
+          <input type="password" id="loginPassword" required placeholder=" ">
+          <label for="loginPassword">Password</label>
+        </div>
+        <button type="submit" class="btn-login" id="btnLoginSubmit">
+          <span class="btn-text">Authenticate Session</span>
+          <span class="btn-spinner"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        </button>
+        <div class="login-status-message" id="loginStatusMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Premium Admin Dashboard (Hidden by default, shown on auth success) -->
+  <div id="adminDashboard" class="admin-wrapper" style="display: none;">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header" style="display: flex; justify-content: center; align-items: center;">
+        <a href="/" class="logo" style="display: flex; align-items: center; justify-content: center;">
+          <img src="../assets/logo.png" alt="Luxury Paint Logo" class="logo-img" style="height: 44px; width: auto;">
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-line"></i> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-tab="inquiries">
+          <i class="fa-solid fa-envelope-open-text"></i> Inquiries
+          <span class="badge" id="sidebarPendingBadge">0</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="colors">
+          <i class="fa-solid fa-palette"></i> Palette Manager
+        </a>
+        <a href="#" class="nav-item" data-tab="dealers">
+          <i class="fa-solid fa-map-location-dot"></i> Dealers Manager
+        </a>
+        <a href="#" class="nav-item" data-tab="products">
+          <i class="fa-solid fa-bucket"></i> Products Manager
+        </a>
+        <a href="#" class="nav-item" data-tab="themes">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Themes Plate
+        </a>
+        <a href="#" class="nav-item logout-btn" id="btnSignOut">
+          <i class="fa-solid fa-power-off"></i> Sign Out
+        </a>
+        <a href="/" class="nav-item return-home">
+          <i class="fa-solid fa-arrow-left"></i> View Live Site
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="version">Suite Version 1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="main-content">
+      <header class="content-header">
+        <div class="header-title">
+          <h1 id="tabTitle">Dashboard Overview</h1>
+          <p id="tabSubtitle">Real-time statistics, lead logs, and palette metrics.</p>
+        </div>
+        <div class="header-actions">
+          <span class="date-indicator" id="currentDateIndicator">July 7, 2026</span>
+          <button class="btn-refresh" id="btnRefreshData" title="Sync Data">
+            <i class="fa-solid fa-arrows-rotate"></i> Sync
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB Content: Dashboard -->
+      <section id="tabContentDashboard" class="tab-pane active">
+        <!-- Stats Cards Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="card-info">
+              <span class="card-label">Total Leads</span>
+              <h2 id="statTotalLeads">0</h2>
+              <span class="card-change positive"><i class="fa-solid fa-arrow-up"></i> +12% this week</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="card-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+            <div class="card-info">
+              <span class="card-label">Pending Reviews</span>
+              <h2 id="statPendingLeads">0</h2>
+              <span class="card-subtext">Needs immediate contact</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
+            <div class="card-info">
+              <span class="card-label">Most Inquired Color</span>
+              <h2 id="statPopularColor">-</h2>
+              <span class="card-subtext" id="statPopularColorCount">0 requests</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="card-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="card-info">
+              <span class="card-label">Conversion Rate</span>
+              <h2 id="statConversion">0%</h2>
+              <span class="card-change positive"><i class="fa-solid fa-arrow-up"></i> +4.5% conversion</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Charts Grid -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Preferred Palette Distribution</h3>
+            <div class="chart-container">
+              <canvas id="colorDistributionChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Project Type Split</h3>
+            <div class="chart-container">
+              <canvas id="projectSplitChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Inquiries Section -->
+        <div class="recent-section">
+          <div class="section-header-row">
+            <h3>Recent Inquiries</h3>
+            <button class="btn-link" id="btnGoToInquiries">View All Inquiries <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="table-container">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Client</th>
+                  <th>Project Type</th>
+                  <th>Requested Shade</th>
+                  <th>Status</th>
+                  <th>Submitted At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recentInquiriesBody">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB Content: Inquiries List -->
+      <section id="tabContentInquiries" class="tab-pane">
+        <div class="filters-row">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="inqSearchInput" placeholder="Search by client name, email, or message...">
+          </div>
+          <div class="filter-controls">
+            <label for="statusFilter">Status:</label>
+            <select id="statusFilter">
+              <option value="all">All Inquiries</option>
+              <option value="pending">Pending</option>
+              <option value="contacted">Contacted</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container full-table">
+          <table class="dashboard-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Client Details</th>
+                <th>Project Type</th>
+                <th>Preferred Paint</th>
+                <th>Message Summary</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allInquiriesBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB Content: Palette Manager -->
+      <section id="tabContentColors" class="tab-pane">
+        <div class="palette-intro">
+          <h3>Active Shade Collection</h3>
+          <p>Curated architectural finishes distributed to the public room visualizer.</p>
+        </div>
+        <div class="colors-editor-grid" id="colorsEditorGrid">
+          <!-- Loaded dynamically -->
+        </div>
+      </section>
+
+      <!-- TAB Content: Dealers Manager -->
+      <section id="tabContentDealers" class="tab-pane">
+        <div class="dealers-manager-grid">
+          <!-- Left side: Add Dealer Form -->
+          <div class="manager-card-form">
+            <h3>Add New Dealer</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.8rem; margin-bottom: 20px;">Input dealer location details and GPS coordinates for the interactive map.</p>
+            <form id="addDealerForm" class="manager-form">
+              <div class="form-group floating-group">
+                <input type="text" id="dealerName" required placeholder=" ">
+                <label for="dealerName">Dealer Name</label>
+              </div>
+              <div class="form-group floating-group">
+                <input type="text" id="dealerAddress" required placeholder=" ">
+                <label for="dealerAddress">Address</label>
+              </div>
+              <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group floating-group">
+                  <input type="number" id="dealerLat" step="any" required placeholder=" ">
+                  <label for="dealerLat">Latitude (GPS)</label>
+                </div>
+                <div class="form-group floating-group">
+                  <input type="number" id="dealerLng" step="any" required placeholder=" ">
+                  <label for="dealerLng">Longitude (GPS)</label>
+                </div>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-accent); margin-top: -10px;">
+                <i class="fa-solid fa-circle-info"></i> Phnom Penh default range: Lat 11.5~11.6, Lng 104.8~104.9.
+              </p>
+              <div class="form-group floating-group">
+                <input type="text" id="dealerPhone" placeholder=" ">
+                <label for="dealerPhone">Phone Number</label>
+              </div>
+              <button type="submit" class="btn-login" id="btnSubmitDealer" style="width: 100%; margin-top: 10px;">
+                <span class="btn-text">Register Dealer</span>
+                <span class="btn-spinner"><i class="fa-solid fa-spinner fa-spin"></i></span>
+              </button>
+              <div id="dealerFormStatus" style="margin-top: 15px; text-align: center; font-size: 0.85rem;"></div>
+            </form>
+          </div>
+
+          <!-- Right side: Dealers List Table -->
+          <div class="manager-card-table">
+            <h3>Registered Showrooms</h3>
+            <div class="table-container full-table" style="margin-top: 15px;">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Showroom Name</th>
+                    <th>Address</th>
+                    <th>Coordinates</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dealersTableBody">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB Content: Products Manager -->
+      <section id="tabContentProducts" class="tab-pane">
+        <div class="dealers-manager-grid">
+          <!-- Left side: Add / Edit Product Form -->
+          <div class="manager-card-form">
+            <h3 id="productFormTitle">Add New Product</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.8rem; margin-bottom: 20px;">Input product detail information, features, and category specs.</p>
+            <form id="productForm" class="manager-form">
+              <input type="hidden" id="productId">
+              
+              <div class="form-group floating-group">
+                <input type="text" id="productName" required placeholder=" ">
+                <label for="productName">Product Name</label>
+              </div>
+              
+              <div class="form-group select-group">
+                <select id="productCategory" required>
+                  <option value="Interior/Exterior Paint">Interior/Exterior Paint</option>
+                  <option value="Interior Paint">Interior Paint</option>
+                  <option value="Technical Use">Technical Use</option>
+                  <option value="Metal Paint">Metal Paint</option>
+                  <option value="Primer">Primer</option>
+                  <option value="Construction Chemicals">Construction Chemicals</option>
+                </select>
+                <label for="productCategory">Category</label>
+              </div>
+
+              <div class="form-group floating-group">
+                <input type="text" id="productImage" required placeholder=" " value="https://luxury-paint.com/wp-content/uploads/2026/03/Premium-Bucket.png">
+                <label for="productImage">Image URL</label>
+              </div>
+
+              <div class="form-group floating-group">
+                <input type="text" id="productBadge" required placeholder=" " value="20 L">
+                <label for="productBadge">Packaging Size Badge (e.g. 20 L, 25 Kg)</label>
+              </div>
+
+              <div class="form-group floating-group">
+                <input type="text" id="productSpec" required placeholder=" " value="Premium Protect">
+                <label for="productSpec">Technical Spec Line (e.g. Premium Shield)</label>
+              </div>
+
+              <div class="form-group floating-group">
+                <textarea id="productInfo" rows="3" required placeholder=" "></textarea>
+                <label for="productInfo">Detailed Information</label>
+              </div>
+
+              <div class="form-group floating-group">
+                <textarea id="productFeatures" rows="3" required placeholder=" "></textarea>
+                <label for="productFeatures">Features (comma separated list)</label>
+              </div>
+
+              <div class="form-group floating-group">
+                <input type="text" id="productUsage" required placeholder=" " value="Cement plaster, concrete, wood, metal.">
+                <label for="productUsage">Recommended Usage</label>
+              </div>
+
+              <div class="form-group floating-group">
+                <input type="text" id="productPdf" placeholder=" ">
+                <label for="productPdf">Technical Data Sheet (TDS) PDF Link (Optional)</label>
+              </div>
+
+              <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button type="submit" class="btn-login" id="btnSubmitProduct" style="flex: 1;">
+                  <span class="btn-text" id="btnSubmitProductText">Add Product</span>
+                  <span class="btn-spinner"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                </button>
+                <button type="button" class="btn-login" id="btnCancelEditProduct" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff; width: 100px; display: none;">
+                  Cancel
+                </button>
+              </div>
+              <div id="productFormStatus" style="margin-top: 15px; text-align: center; font-size: 0.85rem;"></div>
+            </form>
+          </div>
+
+          <!-- Right side: Products List Table -->
+          <div class="manager-card-table">
+            <h3>Active Catalog Showcase</h3>
+            <div class="table-container full-table" style="margin-top: 15px;">
+              <table class="dashboard-table">
+                <thead>
+                  <tr>
+                    <th>Product Details</th>
+                    <th>Category</th>
+                    <th>Spec / Size</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB Content: Themes Plate Manager -->
+      <section id="tabContentThemes" class="tab-pane">
+        <div class="dealers-manager-grid" style="display: grid; grid-template-columns: 1fr; gap: 30px;">
+          <div class="manager-card-form" style="padding: 40px; text-align: center; max-width: 800px; margin: 0 auto; width: 100%;">
+            <h3 style="font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, #ffffff 40%, #C5A059 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px;">Festive Theme Plate Manager</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem; max-width: 500px; margin: 0 auto 35px auto;">Switch your website's active aesthetic dynamically for seasonal events. Changing this settings updates the layout, fonts, colors, and interactive decorations for all global visitors instantly.</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: left; margin-bottom: 30px;">
+              <!-- Option 1: Default Premium -->
+              <div class="theme-card active" data-theme-id="default" style="border: 2px solid var(--color-accent); background: rgba(255, 255, 255, 0.02); border-radius: 12px; padding: 25px; cursor: pointer; transition: var(--transition-smooth); position: relative; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                <div style="font-size: 2.2rem; margin-bottom: 15px; color: var(--color-accent);"><i class="fa-solid fa-crown"></i></div>
+                <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: #fff;">Default Premium</h4>
+                <p style="font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.4;">Signature champagne-gold lines set against elegant obsidian slate backgrounds. Timeless architectural luxury.</p>
+                <div class="checked-badge" style="position: absolute; top: 12px; right: 12px; color: var(--color-accent); font-size: 1.1rem;"><i class="fa-solid fa-circle-check"></i></div>
+              </div>
+              
+              <!-- Option 2: Chinese New Year -->
+              <div class="theme-card" data-theme-id="cny" style="border: 1px solid rgba(255,255,255,0.06); background: rgba(255, 255, 255, 0.02); border-radius: 12px; padding: 25px; cursor: pointer; transition: var(--transition-smooth); position: relative; overflow: hidden;">
+                <div style="font-size: 2.2rem; margin-bottom: 15px; color: #E60000;"><i class="fa-solid fa-gift"></i></div>
+                <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: #fff;">Chinese New Year 🏮</h4>
+                <p style="font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.4;">Festive imperial reds, glowing yellow-gold highlights, swaying paper lanterns, and gently falling cherry blossom petals.</p>
+                <div class="checked-badge" style="position: absolute; top: 12px; right: 12px; color: var(--color-accent); font-size: 1.1rem; display: none;"><i class="fa-solid fa-circle-check"></i></div>
+              </div>
+              
+              <!-- Option 3: Khmer New Year -->
+              <div class="theme-card" data-theme-id="kny" style="border: 1px solid rgba(255,255,255,0.06); background: rgba(255, 255, 255, 0.02); border-radius: 12px; padding: 25px; cursor: pointer; transition: var(--transition-smooth); position: relative; overflow: hidden;">
+                <div style="font-size: 2.2rem; margin-bottom: 15px; color: #E5A93C;"><i class="fa-solid fa-star"></i></div>
+                <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: #fff;">Khmer New Year 🌟</h4>
+                <p style="font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.4;">Angkorian golds, royal forest emeralds, hanging five-pointed traditional stars, and floating white jasmine blossom particles.</p>
+                <div class="checked-badge" style="position: absolute; top: 12px; right: 12px; color: var(--color-accent); font-size: 1.1rem; display: none;"><i class="fa-solid fa-circle-check"></i></div>
+              </div>
+
+              <!-- Option 4: Water Festival -->
+              <div class="theme-card" data-theme-id="water" style="border: 1px solid rgba(255,255,255,0.06); background: rgba(255, 255, 255, 0.02); border-radius: 12px; padding: 25px; cursor: pointer; transition: var(--transition-smooth); position: relative; overflow: hidden;">
+                <div style="font-size: 2.2rem; margin-bottom: 15px; color: #00f2fe;"><i class="fa-solid fa-ship"></i></div>
+                <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: #fff;">Water Festival 🚣‍♂️🌊</h4>
+                <p style="font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.4;">Bioluminescent river blues, neon cyans, flowing water wave graphics, a racing Cambodian dragon boat, and glowing floating candles.</p>
+                <div class="checked-badge" style="position: absolute; top: 12px; right: 12px; color: var(--color-accent); font-size: 1.1rem; display: none;"><i class="fa-solid fa-circle-check"></i></div>
+              </div>
+            </div>
+            
+            <button class="btn-login" id="btnSaveThemeSetting" style="max-width: 250px; margin: 0 auto; display: block; border-radius: 30px;">
+              <span class="btn-text">Apply Theme Plate</span>
+              <span class="btn-spinner" style="display: none;"><i class="fa-solid fa-spinner fa-spin"></i></span>
+            </button>
+            
+            <div id="themeSettingStatus" style="margin-top: 15px; text-align: center; font-size: 0.85rem;"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Detail Dialog / Modal -->
+  <div class="modal" id="inquiryModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Bespoke Consultation Lead</h2>
+        <span class="close-modal" id="btnCloseModal">&times;</span>
+      </div>
+      <div class="modal-body">
+        <div class="detail-row">
+          <span class="detail-label">Client Name:</span>
+          <span class="detail-val" id="modalClientName">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Email:</span>
+          <span class="detail-val" id="modalClientEmail">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Phone:</span>
+          <span class="detail-val" id="modalClientPhone">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Project Type:</span>
+          <span class="detail-val badge-text" id="modalProjectType">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Preferred Paint:</span>
+          <span class="detail-val" id="modalPreferredColor">-</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Submitted On:</span>
+          <span class="detail-val" id="modalTimestamp">-</span>
+        </div>
+        <div class="detail-message-box">
+          <h4>Client Message Description:</h4>
+          <p id="modalMessageText">-</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="status-change-panel">
+          <label for="modalStatusSelect">Update Status:</label>
+          <select id="modalStatusSelect">
+            <option value="pending">Pending Review</option>
+            <option value="contacted">Client Contacted</option>
+            <option value="resolved">Resolved / Closed</option>
+          </select>
+        </div>
+        <button class="btn-delete" id="btnDeleteInquiry"><i class="fa-solid fa-trash-can"></i> Delete Inquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
